@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https: http://127.0.0.1:*;" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Marjin Settings</title>
+  <link rel="stylesheet" href="settings.css" />
+  <link rel="stylesheet" href="settings-pages.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand-row">
+        <img class="brand-icon" src="assets/marjin-fire.webp" alt="" />
+        <div class="brand-copy"><strong>Marjin</strong><span>Settings</span></div>
+        <span class="version-chip">v1.0</span>
+      </div>
+
+      <section class="account-card" aria-label="Google account">
+        <div class="avatar" id="avatar" aria-hidden="true">A</div>
+        <div class="account-copy"><b id="account-name">Not signed in</b><small id="account-email">Connect Google</small></div>
+        <button type="button" class="btn btn-sm btn-secondary" id="google-login">Sign in</button>
+      </section>
+
+      <label class="search-box" for="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="search" type="text" placeholder="Search settings" aria-label="Search settings" autocomplete="off" spellcheck="false" />
+        <kbd>/</kbd>
+      </label>
+
+      <nav class="nav-scroll" aria-label="Settings sections">
+        <div class="nav-group">
+          <p class="nav-label">Workspace</p>
+          <button type="button" class="nav" data-section="general">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2.1"/><circle cx="15" cy="12" r="2.1"/><circle cx="8" cy="17" r="2.1"/></svg>
+            <span>General</span>
+          </button>
+          <button type="button" class="nav" data-section="appearance">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.3a2.2 2.2 0 0 0 0-4.4H12a1.6 1.6 0 0 1 0-3.2h3a5.6 5.6 0 0 0 5.7-5.8C20.7 4.9 16.8 3 12 3Z"/><circle cx="7.7" cy="10.2" r=".9"/><circle cx="10.4" cy="7.3" r=".9"/><circle cx="14.6" cy="7.3" r=".9"/></svg>
+            <span>Appearance</span>
+          </button>
+          <button type="button" class="nav" data-section="voice">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5v3M7.5 7.5v9M11.5 4.5v15M15.5 8v8M19.5 10.5v3"/></svg>
+            <span>Voice &amp; Speech</span>
+            <span class="nav-dot" id="nav-voice-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-label">AI brains</p>
+          <button type="button" class="nav" data-section="brains">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="m19 15 .7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7L19 15Z"/></svg>
+            <span>Overview</span>
+            <span class="nav-marker" id="nav-active-brain" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="nav" data-section="codex"><span class="nav-row"><img class="provider-logo" src="assets/logos/openai.svg" alt="" />Codex</span><span class="nav-dot" data-nav-status="codex" aria-hidden="true"></span></button>
+          <button type="button" class="nav" data-section="openai"><span class="nav-row"><img class="provider-logo" src="assets/logos/openai.svg" alt="" />OpenAI API</span><span class="nav-dot" data-nav-status="openai" aria-hidden="true"></span></button>
+          <button type="button" class="nav" data-section="gemini"><span class="nav-row"><img class="provider-logo" src="assets/logos/gemini.svg" alt="" />Gemini</span><span class="nav-dot" data-nav-status="gemini" aria-hidden="true"></span></button>
+          <button type="button" class="nav" data-section="claude"><span class="nav-row"><img class="provider-logo" src="assets/logos/anthropic.svg" alt="" />Claude</span><span class="nav-dot" data-nav-status="anthropic" aria-hidden="true"></span></button>
+          <button type="button" class="nav" data-section="openrouter"><span class="nav-row"><img class="provider-logo" src="assets/logos/openrouter.svg" alt="" />OpenRouter</span><span class="nav-dot" data-nav-status="openrouter" aria-hidden="true"></span></button>
+          <button type="button" class="nav" data-section="deepseek"><span class="nav-row"><img class="provider-logo" src="assets/logos/deepseek.svg" alt="" />DeepSeek</span><span class="nav-dot" data-nav-status="deepseek" aria-hidden="true"></span></button>
+          <button type="button" class="nav" data-section="ollama"><span class="nav-row"><img class="provider-logo" src="assets/logos/ollama.svg" alt="" />Ollama</span><span class="nav-dot" data-nav-status="ollama" aria-hidden="true"></span></button>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-label">Control &amp; privacy</p>
+          <button type="button" class="nav" data-section="computer">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg>
+            <span>Computer Control</span>
+          </button>
+          <button type="button" class="nav" data-section="live">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+            <span>Live Mode</span>
+            <span class="nav-dot" id="nav-live-dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="nav" data-section="google">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg>
+            <span>Account &amp; Sync</span>
+            <span class="nav-dot" id="nav-google-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot"><span class="foot-dot" aria-hidden="true"></span>Local-first · Privacy by default</div>
+    </aside>
+
+    <main class="main" id="main">
+      <header class="topbar">
+        <div class="heading">
+          <p class="eyebrow" id="page-eyebrow">Workspace</p>
+          <h1 id="section-title">General</h1>
+          <p id="section-subtitle">Startup, notifications, and the shortcuts that bring Marjin forward.</p>
+        </div>
+        <div class="topbar-tools">
+          <span class="save-state" id="save-status" role="status" aria-live="polite">Saved locally</span>
+        </div>
+      </header>
+
+      <div class="content" id="content">
+        <section class="search-panel hidden" id="search-panel" aria-live="polite">
+          <div id="search-results"></div>
+        </section>
+
+        <!-- GENERAL -->
+        <section class="page" data-page="general">
+          <div class="stack">
+            <article class="card">
+              <div class="card-head">
+                <div><h2>Startup &amp; notifications</h2><p>Decide how Marjin starts and how it gets your attention.</p></div>
+                <span class="badge badge-quiet">Windows</span>
+              </div>
+              <div class="setting-list">
+                <div class="setting-row" data-search-item data-title="Launch at system startup" data-desc="Open Marjin automatically when you sign in to Windows." data-keywords="startup boot login autostart launch windows">
+                  <div class="setting-copy"><b>Launch at system startup</b><p>Open Marjin automatically when you sign in to Windows.</p></div>
+                  <label class="switch"><input data-setting="launchOnStartup" type="checkbox" aria-label="Launch at system startup" /><span class="slider"></span><span class="switch-state"></span></label>
+                </div>
+                <div class="setting-row" data-search-item data-title="Notifications" data-desc="Allow Marjin to show tray notifications on this PC." data-keywords="notifications alerts tray balloon">
+                  <div class="setting-copy"><b>Notifications</b><p>Allow Marjin to show tray notifications on this PC.</p></div>
+                  <label class="switch"><input data-setting="notificationsEnabled" type="checkbox" aria-label="Notifications" /><span class="slider"></span><span class="switch-state"></span></label>
+                </div>
+                <div class="setting-row" data-search-item data-title="Remind me on every launch" data-desc="Repeat the tray reminder at startup instead of showing it only once." data-keywords="notify launch reminder startup notification">
+                  <div class="setting-copy"><b>Remind me on every launch</b><p>Repeat the tray reminder at startup instead of showing it only once.</p></div>
+                  <label class="switch"><input data-setting="notifyEveryLaunch" type="checkbox" aria-label="Remind me on every launch" /><span class="slider"></span><span class="switch-state"></span></label>
+                </div>
+                <div class="setting-row" data-search-item data-title="Replay welcome tutorial" data-desc="Walk through the pill, shortcuts, and AI providers again." data-keywords="tutorial onboarding welcome tour help">
+                  <div class="setting-copy"><b>Welcome tutorial</b><p>Walk through the pill, shortcuts, and AI providers again.</p></div>
+                  <button type="button" class="btn btn-secondary btn-sm" id="replay-onboarding">Replay tutorial</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div><h2>Keyboard shortcuts</h2><p>Global shortcuts work even while another app is focused. Changes apply immediately.</p></div>
+              </div>
+              <div class="grid two">
+                <label class="field" data-search-item data-title="Open Marjin shortcut" data-desc="Global shortcut that shows or hides the floating pill." data-keywords="shortcut hotkey open toggle pill ctrl space">
+                  <span>Open Marjin</span>
+                  <select data-setting="shortcut">
+                    <option value="CommandOrControl+Space">Ctrl + Space</option>
+                    <option value="Alt+Space">Alt + Space</option>
+                    <option value="CommandOrControl+Shift+Space">Ctrl + Shift + Space</option>
+                  </select>
+                  <small>Shows or hides the floating pill from anywhere.</small>
+                </label>
+                <label class="field" data-search-item data-title="Stop active task shortcut" data-desc="Global shortcut that cancels the current AI task and speech playback." data-keywords="shortcut hotkey stop cancel escape active task">
+                  <span>Stop active task</span>
+                  <select data-setting="stopShortcut">
+                    <option value="Shift+Escape">Shift + Esc</option>
+                    <option value="Control+Shift+Escape">Ctrl + Shift + Esc</option>
+                    <option value="Alt+Escape">Alt + Esc</option>
+                  </select>
+                  <small>Cancels a running task, computer-control plan, or speech.</small>
+                </label>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- APPEARANCE -->
+        <section class="page hidden" data-page="appearance">
+          <div class="stack">
+            <article class="card preview-card" data-search-skip>
+              <div class="card-head">
+                <div><h2>Live preview</h2><p>Every change below updates this preview before you close Settings.</p></div>
+                <span class="badge badge-accent" id="preview-theme-label">Dark</span>
+              </div>
+              <div class="pill-preview" id="pill-preview" data-theme="dark" role="img" aria-label="Live preview of the floating Marjin pill with the current theme, colors, scale, and motion settings">
+                <div class="pv-orb pv-orb-a"></div>
+                <div class="pv-orb pv-orb-b"></div>
+                <div class="pv-shell">
+                  <div class="pv-response">
+                    <span class="pv-avatar"><img src="assets/marjin-fire.webp" alt="" /></span>
+                    <span class="pv-ai">Ai:</span>
+                    <span class="pv-text">Good evening. Your desk is clear for tomorrow.</span>
+                    <span class="pv-chip">Ready</span>
+                  </div>
+                  <div class="pv-flame-wrap"><div class="pv-flame"></div></div>
+                  <div class="pv-pill">
+                    <span class="pv-placeholder">Type here...</span>
+                    <span class="pv-send">➤</span>
+                    <span class="pv-gear">⚙</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head"><div><h2>Assistant avatar</h2><p>Choose how Marjin appears in the pill while responding and speaking.</p></div></div>
+              <div class="setting-list">
+                <label class="field"><span>Avatar style</span>
+                  <select data-setting="avatarStyle" aria-label="Assistant avatar style">
+                    <option value="fire">Reactive flame · Orange</option>
+                    <option value="orb">Reactive orb · Blue</option>
+                    <option value="gemini">Gemini · Rainbow</option>
+                    <option value="custom">My custom avatar</option>
+                  </select>
+                  <small>Flame is orange, the orb is blue, and Gemini uses its multicolour identity.</small>
+                </label>
+                <div class="field">
+                  <span>Custom avatar media</span>
+                  <div class="button-row"><button type="button" class="btn btn-secondary btn-sm" id="avatar-import">Choose PNG, JPG, SVG, WEBP or MP4</button><span id="avatar-file-name" class="muted">No custom media selected</span></div>
+                  <small>Images stay still; MP4 files loop silently above the pill. Images: 8 MB maximum. Video: 24 MB maximum.</small>
+                </div>
+                </label>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-head"><div><h2>Assistant personality</h2><p>Optional response style layered on top of Marjin's computer-control and safety instructions.</p></div></div>
+              <div class="setting-list">
+                <label class="field"><span>Personality preset</span>
+                  <select data-setting="personalityPreset" aria-label="Assistant personality preset">
+                    <option value="none">None</option>
+                    <option value="concise">Concise · Short answers</option>
+                    <option value="friendly">Friendly · Warm and personal</option>
+                    <option value="professional">Professional · Clear and formal</option>
+                    <option value="custom">My custom instructions</option>
+                  </select>
+                </label>
+                <label class="field"><span>Custom system prompt</span>
+                  <textarea data-setting="personalityPrompt" rows="4" maxlength="4000" placeholder="Describe how Marjin should respond. This cannot override computer-control or safety rules."></textarea>
+                  <small>Up to 4,000 characters. Your prompt affects response style, not permissions or tool availability.</small>
+                </label>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-head"><div><h2>Material</h2><p>How the pill and sidebar surfaces are drawn.</p></div></div>
+              <div class="setting-list">
+                <label class="field"><span>Surface material</span>
+                  <select data-setting="material" aria-label="Surface material">
+                    <option value="solid">Solid</option>
+                    <option value="glass">Liquid Glass</option>
+                  </select>
+                  <small>Glass is see-through with lit edges. Windows will not blur what is behind the pill.</small>
+                </label>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div><h2>Theme</h2><p>Pick the setting that fits your desktop. System follows Windows.</p></div>
+              </div>
+              <div class="theme-options" role="radiogroup" aria-label="Theme" data-search-item data-title="Theme" data-desc="Switch between Dark, Light, or System appearance for Settings and the pill." data-keywords="theme dark light system mode color scheme">
+                <label class="theme-option">
+                  <input data-setting="theme" type="radio" name="theme" value="dark" />
+                  <span class="theme-swatch swatch-dark"><i></i><i></i><i></i></span>
+                  <span class="theme-copy"><b>Dark</b><small>Deep charcoal, low glare</small></span>
+                  <span class="radio-mark" aria-hidden="true"></span>
+                </label>
+                <label class="theme-option">
+                  <input data-setting="theme" type="radio" name="theme" value="light" />
+                  <span class="theme-swatch swatch-light"><i></i><i></i><i></i></span>
+                  <span class="theme-copy"><b>Light</b><small>Warm paper, crisp contrast</small></span>
+                  <span class="radio-mark" aria-hidden="true"></span>
+                </label>
+                <label class="theme-option">
+                  <input data-setting="theme" type="radio" name="theme" value="system" />
+                  <span class="theme-swatch swatch-system"><i></i><i></i><i></i></span>
+                  <span class="theme-copy"><b>System</b><small>Match Windows automatically</small></span>
+                  <span class="radio-mark" aria-hidden="true"></span>
+                </label>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div><h2>Colors</h2><p>Accent drives focus and glow. Primary and secondary paint the pill and its response panel.</p></div>
+                <button type="button" class="btn btn-ghost btn-sm" id="reset-appearance">Reset appearance</button>
+              </div>
+              <div class="preset-field" data-search-item data-title="Accent presets" data-desc="One-click accent colors for buttons, borders, and glow." data-keywords="accent preset color palette theme orange violet green blue">
+                <span>Accent presets</span>
+                <div class="preset-row" role="group" aria-label="Accent presets">
+                  <button type="button" class="preset" data-color="#ff8510" style="--preset:#ff8510" aria-label="Flame orange" title="Flame orange"></button>
+                  <button type="button" class="preset" data-color="#ff5b2e" style="--preset:#ff5b2e" aria-label="Ember" title="Ember"></button>
+                  <button type="button" class="preset" data-color="#ff4d7d" style="--preset:#ff4d7d" aria-label="Rose" title="Rose"></button>
+                  <button type="button" class="preset" data-color="#b57bff" style="--preset:#b57bff" aria-label="Violet" title="Violet"></button>
+                  <button type="button" class="preset" data-color="#6c8cff" style="--preset:#6c8cff" aria-label="Indigo" title="Indigo"></button>
+                  <button type="button" class="preset" data-color="#2fa8ff" style="--preset:#2fa8ff" aria-label="Ocean" title="Ocean"></button>
+                  <button type="button" class="preset" data-color="#22c58b" style="--preset:#22c58b" aria-label="Mint" title="Mint"></button>
+                  <button type="button" class="preset" data-color="#e5b93c" style="--preset:#e5b93c" aria-label="Gold" title="Gold"></button>
+                </div>
+              </div>
+              <div class="color-grid">
+                <label class="color-field" data-search-item data-title="Accent color" data-desc="The highlight color for borders, glows, and primary buttons." data-keywords="accent color picker hex highlight">
+                  <span>Accent</span>
+                  <span class="color-control"><input data-setting="accent" id="accent" type="color" aria-label="Accent color" /><input data-color-text="accent" type="text" maxlength="7" spellcheck="false" aria-label="Accent color hex value" /></span>
+                </label>
+                <label class="color-field" data-search-item data-title="Primary surface color" data-desc="Background color of the floating pill itself." data-keywords="primary surface background pill color hex">
+                  <span>Pill surface</span>
+                  <span class="color-control"><input data-setting="primaryColor" id="primary-color" type="color" aria-label="Primary surface color" /><input data-color-text="primaryColor" type="text" maxlength="7" spellcheck="false" aria-label="Primary surface hex value" /></span>
+                </label>
+                <label class="color-field" data-search-item data-title="Secondary surface color" data-desc="Background color of the expanded AI response panel." data-keywords="secondary surface response panel background color hex">
+                  <span>Response panel</span>
+                  <span class="color-control"><input data-setting="secondaryColor" id="secondary-color" type="color" aria-label="Secondary surface color" /><input data-color-text="secondaryColor" type="text" maxlength="7" spellcheck="false" aria-label="Secondary surface hex value" /></span>
+                </label>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div><h2>Size &amp; motion</h2><p>Fine-tune scale, opacity, and movement. Everything here updates the live preview above.</p></div>
+              </div>
+              <div class="grid two sliders-grid">
+                <div class="range-field" data-search-item data-title="Interface text size" data-desc="Scales labels and typed text inside the pill." data-keywords="text size font scale readability zoom">
+                  <div class="range-head"><label for="font-size">Interface text size</label><output id="font-size-output" for="font-size">100%</output></div>
+                  <input data-setting="fontSize" id="font-size" type="range" min="85" max="125" step="1" />
+                  <small>Scales labels and typed text inside the pill.</small>
+                </div>
+                <div class="range-field" data-search-item data-title="Pill size" data-desc="Changes the overall width of the floating command bar." data-keywords="pill size scale width bar">
+                  <div class="range-head"><label for="pill-scale">Pill size</label><output id="pill-scale-output" for="pill-scale">100%</output></div>
+                  <input data-setting="pillScale" id="pill-scale" type="range" min="80" max="125" step="1" />
+                  <small>Changes the overall width of the floating command bar.</small>
+                </div>
+                <div class="range-field" data-search-item data-title="Mascot size" data-desc="Scales the flame mascot that floats above the pill." data-keywords="mascot flame size scale character">
+                  <div class="range-head"><label for="mascot-scale">Mascot size</label><output id="mascot-scale-output" for="mascot-scale">100%</output></div>
+                  <input data-setting="mascotScale" id="mascot-scale" type="range" min="70" max="140" step="5" />
+                  <small>Scales the flame mascot that floats above the pill.</small>
+                </div>
+                <div class="range-field" data-search-item data-title="Pill opacity" data-desc="Lower values let more of your desktop show through the floating pill." data-keywords="opacity transparency alpha see-through overlay">
+                  <div class="range-head"><label for="transparency">Pill opacity</label><output id="transparency-output" for="transparency">100%</output></div>
+                  <input data-setting="transparency" id="transparency" type="range" min="50" max="100" step="1" />
+                  <small>Lower values let more of your desktop show through the pill.</small>
+                </div>
+              </div>
+              <div class="setting-list">
+                <div class="setting-row" data-search-item data-title="Mascot animation" data-desc="Let the flame breathe and flicker while the pill is idle." data-keywords="mascot animation flame motion idle">
+                  <div class="setting-copy"><b>Mascot animation</b><p>Let the flame breathe and flicker while the pill is idle.</p></div>
+                  <label class="switch"><input data-setting="mascotAnimation" type="checkbox" aria-label="Mascot animation" /><span class="slider"></span><span class="switch-state"></span></label>
+                </div>
+                <div class="setting-row" data-search-item data-title="Reduced motion" data-desc="Turn off non-essential animation and transitions across the pill." data-keywords="reduced motion animation accessibility transitions">
+                  <div class="setting-copy"><b>Reduced motion</b><p>Turn off non-essential animation and transitions across the pill.</p></div>
+                  <label class="switch"><input data-setting="reducedMotion" type="checkbox" aria-label="Reduced motion" /><span class="slider"></span><span class="switch-state"></span></label>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VOICE & SPEECH -->
+        <section class="page hidden" data-page="voice">
+          <div class="stack">
+            <div class="callout callout-warn hidden" id="voice-callout" role="status"></div>
+
+            <article class="card">
+              <div class="card-head">
+                <div><h2>Speech engine</h2><p>Choose one engine for auditions and spoken replies. Only ready engines can be selected.</p></div>
+                <span class="badge badge-quiet">Text-to-speech</span>
+              </div>
+              <div class="engine-grid" role="radiogroup" aria-label="Speech engine">
+                <label class="engine-card" data-engine-card="elevenlabs">
+                  <input type="radio" name="tts-engine" value="elevenlabs" data-engine-radio class="engine-radio" />
+                  <span class="engine-top"><span class="engine-logo"><img src="assets/logos/elevenlabs.svg" alt="" /></span><span class="engine-title"><b>ElevenLabs</b><small>Cloud streaming · most natural</small></span><span class="radio-mark" aria-hidden="true"></span></span>
+                  <span class="engine-meta"><span class="status-badge" id="engine-badge-elevenlabs">Checking…</span><span class="engine-size">Your API plan</span></span>
+                  <span class="engine-note" id="engine-note-elevenlabs">Studio-quality voices streamed from ElevenLabs.</span>
+                </label>
+                <label class="engine-card" data-engine-card="cartesia"><input type="radio" name="tts-engine" value="cartesia" data-engine-radio class="engine-radio" /><span class="engine-top"><span class="engine-logo engine-mono">C</span><span class="engine-title"><b>Cartesia</b><small>Cloud · Sonic voices</small></span><span class="radio-mark"></span></span><span class="engine-meta"><span class="status-badge" id="engine-badge-cartesia">Key needed</span><span class="engine-size">API key</span></span><span class="engine-note" id="engine-note-cartesia">Low-latency cloud speech synthesis.</span></label>
+                <label class="engine-card" data-engine-card="speechify"><input type="radio" name="tts-engine" value="speechify" data-engine-radio class="engine-radio" /><span class="engine-top"><span class="engine-logo engine-mono">S</span><span class="engine-title"><b>Speechify</b><small>Cloud · Simba 3.5</small></span><span class="radio-mark"></span></span><span class="engine-meta"><span class="status-badge" id="engine-badge-speechify">Key needed</span><span class="engine-size">API key</span></span><span class="engine-note" id="engine-note-speechify">Natural voices with streaming audio.</span></label>
+                <label class="engine-card" data-engine-card="kokoro">
+                  <input type="radio" name="tts-engine" value="kokoro" data-engine-radio class="engine-radio" />
+                  <span class="engine-top"><span class="engine-logo engine-mono">K</span><span class="engine-title"><b>Kokoro 82M</b><small>On-device · 55 voices</small></span><span class="radio-mark" aria-hidden="true"></span></span>
+                  <span class="engine-meta"><span class="status-badge" id="engine-badge-kokoro">Checking…</span><span class="engine-size">~120 MB once</span></span>
+                  <span class="engine-note" id="engine-note-kokoro">Runs offline on your CPU after a one-time model download.</span>
+                </label>
+                <label class="engine-card" data-engine-card="linnet">
+                  <input type="radio" name="tts-engine" value="linnet" data-engine-radio class="engine-radio" />
+                  <span class="engine-top"><span class="engine-logo engine-mono">L</span><span class="engine-title"><b>Linnet EN 35M</b><small>On-device · Rust runtime</small></span><span class="radio-mark" aria-hidden="true"></span></span>
+                  <span class="engine-meta"><span class="status-badge" id="engine-badge-linnet">Checking…</span><span class="engine-size">~83 MB + sidecar</span></span>
+                  <span class="engine-note" id="engine-note-linnet">Compact fp16 model with built-in male and female voices.</span>
+                </label>
+              </div>
+            </article>
+
+            <article class="card voice-panel" data-engine-panel="elevenlabs" data-search-item data-title="ElevenLabs API key" data-desc="Save, test, or remove your ElevenLabs key and choose a voice." data-keywords="elevenlabs api key cloud voice streaming">
+              <div class="card-head">
+                <div class="provider-identity"><span class="logo-tile"><img src="assets/logos/elevenlabs.svg" alt="" /></span><div><h2>ElevenLabs</h2><p>Your key is encrypted with Windows secure storage and never synced.</p></div></div>
+                <span class="status-badge" data-status="elevenlabs">Not connected</span>
+              </div>
+              <div class="form-field">
+                <label for="key-elevenlabs">API key</label>
+                <div class="input-affix">
+                  <input id="key-elevenlabs" data-key="elevenlabs" type="password" autocomplete="off" spellcheck="false" placeholder="Paste an ElevenLabs API key" />
+                  <button type="button" class="reveal-key" data-reveal="elevenlabs" aria-label="Show API key">Show</button>
+                </div>
+              </div>
+              <div class="button-row">
+                <button type="button" class="btn btn-primary btn-sm" data-save-key="elevenlabs">Save key</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-test-provider="elevenlabs">Test key</button>
+                <button type="button" class="btn btn-danger-ghost btn-sm" data-remove-key="elevenlabs">Remove key</button>
+              </div>
+              <p class="inline-message" id="elevenlabs-message" role="status"></p>
+              <div class="divider"></div>
+              <div class="field-row">
+                <label class="field grow" for="elevenlabs-voice-id"><span>Voice ID</span><input id="elevenlabs-voice-id" type="text" spellcheck="false" autocomplete="off" placeholder="EXAVITQu4vr4xnSDxMaL" /></label>
+                <button type="button" class="btn btn-secondary btn-sm" id="elevenlabs-fetch-voices">Load available voices</button>
+              </div>
+              <label class="field hidden" id="elevenlabs-voice-select-wrap" for="elevenlabs-voice-select"><span>Available voices</span><select id="elevenlabs-voice-select"></select></label>
+              <p class="inline-message" id="elevenlabs-voices-message" role="status"></p>
+              <p class="field-note">The default voice works with any valid key. Loading named voices requires network access.</p>
+            </article>
+
+            <article class="card voice-panel" data-engine-panel="cartesia" data-search-item data-title="Cartesia TTS API key" data-desc="Save and test your Cartesia API key and configure a voice ID." data-keywords="cartesia api key cloud voice tts"><div class="card-head"><div class="provider-identity"><span class="logo-tile engine-mono">C</span><div><h2>Cartesia</h2><p>Your key is encrypted locally and never sent to the renderer.</p></div></div><span class="status-badge" data-status="cartesia">Not connected</span></div><div class="form-field"><label for="key-cartesia">API key</label><div class="input-affix"><input id="key-cartesia" data-key="cartesia" type="password" autocomplete="off" spellcheck="false" placeholder="Paste a Cartesia API key" /><button type="button" class="reveal-key" data-reveal="cartesia">Show</button></div></div><div class="button-row"><button type="button" class="btn btn-primary btn-sm" data-save-key="cartesia">Save key</button><button type="button" class="btn btn-secondary btn-sm" data-test-provider="cartesia">Test key</button><button type="button" class="btn btn-danger-ghost btn-sm" data-remove-key="cartesia">Remove key</button></div><p class="inline-message" id="cartesia-message" role="status"></p><label class="field" for="cartesia-voice-id"><span>Voice ID</span><input id="cartesia-voice-id" type="text" spellcheck="false" autocomplete="off" placeholder="f786b574-daa5-4673-aa0c-cbe3e8534c02" /></label></article>
+            <article class="card voice-panel" data-engine-panel="speechify" data-search-item data-title="Speechify TTS API key" data-desc="Save and test your Speechify API key and configure a voice ID." data-keywords="speechify api key cloud voice tts"><div class="card-head"><div class="provider-identity"><span class="logo-tile engine-mono">S</span><div><h2>Speechify</h2><p>Your key is encrypted locally and never sent to the renderer.</p></div></div><span class="status-badge" data-status="speechify">Not connected</span></div><div class="form-field"><label for="key-speechify">API key</label><div class="input-affix"><input id="key-speechify" data-key="speechify" type="password" autocomplete="off" spellcheck="false" placeholder="Paste a Speechify API key" /><button type="button" class="reveal-key" data-reveal="speechify">Show</button></div></div><div class="button-row"><button type="button" class="btn btn-primary btn-sm" data-save-key="speechify">Save key</button><button type="button" class="btn btn-secondary btn-sm" data-test-provider="speechify">Test key</button><button type="button" class="btn btn-danger-ghost btn-sm" data-remove-key="speechify">Remove key</button></div><p class="inline-message" id="speechify-message" role="status"></p><label class="field" for="speechify-voice-id"><span>Voice ID</span><input id="speechify-voice-id" type="text" spellcheck="false" autocomplete="off" placeholder="geffen_32" /></label></article>
+            <article class="card voice-panel" data-engine-panel="kokoro" data-search-item data-title="Kokoro 82M local model" data-desc="Download and install the offline Kokoro speech model and pick from 55 voices." data-keywords="kokoro offline local model download install onnx voices">
+              <div class="card-head">
+                <div class="provider-identity"><span class="logo-tile engine-mono">K</span><div><h2>Kokoro 82M</h2><p>Quantized ONNX model that runs entirely on this device. No account or network is needed after install.</p></div></div>
+                <span class="status-badge" id="kokoro-status-badge">Checking…</span>
+              </div>
+              <div class="install-row">
+                <div class="install-copy">
+                  <b>Local model files</b>
+                  <p id="kokoro-model-status">Checking local model files…</p>
+                  <div class="progress" id="kokoro-progress" role="progressbar" aria-label="Kokoro model download progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="kokoro-install">Download &amp; install</button>
+              </div>
+              <div class="divider"></div>
+              <label class="field" for="kokoro-voice"><span>Kokoro voice</span><select id="kokoro-voice"></select><small>55 published voice packs across 9 languages and accents.</small></label>
+            </article>
+
+            <article class="card voice-panel" data-engine-panel="linnet" data-search-item data-title="Linnet EN 35M local engine" data-desc="Install the compact Linnet speech model and Rust runtime for offline synthesis." data-keywords="linnet offline local rust model download install voices">
+              <div class="card-head">
+                <div class="provider-identity"><span class="logo-tile engine-mono">L</span><div><h2>Linnet EN 35M</h2><p>Compact fp16 weights synthesized by a local Rust sidecar. Requires the compiled runtime in addition to the model files.</p></div></div>
+                <span class="status-badge" id="linnet-status-badge">Checking…</span>
+              </div>
+              <div class="install-row">
+                <div class="install-copy">
+                  <b>Model files &amp; Rust sidecar</b>
+                  <p id="linnet-model-status">Checking local model files…</p>
+                  <div class="progress" id="linnet-progress" role="progressbar" aria-label="Linnet model download progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="linnet-install">Download &amp; install</button>
+              </div>
+              <div class="divider"></div>
+              <label class="field" for="linnet-voice"><span>Linnet voice</span><select id="linnet-voice"><option value="linnet-en-m1">Linnet · Male</option><option value="linnet-en-f1">Linnet · Female</option></select><small>Two built-in voices ship with the model files.</small></label>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div><h2>Playback &amp; auto-speak</h2><p>Control delivery and test the selected engine. The pill plays spoken replies automatically.</p></div>
+              </div>
+              <div class="grid two sliders-grid">
+                <div class="range-field" data-search-item data-title="Speaking speed" data-desc="Applies to all speech engines. 1.0× is the natural pace." data-keywords="speed rate pace voice speech">
+                  <div class="range-head"><label for="voice-speed">Speaking speed</label><output id="voice-speed-output" for="voice-speed">0.95×</output></div>
+                  <input id="voice-speed" data-voice-field="speed" type="range" min="0.5" max="1.5" step="0.05" />
+                  <small>Applies to all engines. 1.0× is the natural pace.</small>
+                </div>
+                <div class="range-field" data-search-item data-title="Playback volume" data-desc="Used for auditions and spoken replies in the pill." data-keywords="volume loudness audio sound speech">
+                  <div class="range-head"><label for="voice-volume">Playback volume</label><output id="voice-volume-output" for="voice-volume">85%</output></div>
+                  <input id="voice-volume" data-voice-field="volume" type="range" min="0" max="100" step="1" />
+                  <small>Used for auditions and spoken replies in the pill.</small>
+                </div>
+              </div>
+              <div class="setting-list">
+                <div class="setting-row" data-search-item data-title="Speak assistant responses" data-desc="Automatically read every completed AI reply aloud using the selected engine." data-keywords="auto speak autoSpeak read aloud text to speech voice replies">
+                  <div class="setting-copy"><b>Speak assistant responses</b><p>Automatically read every completed AI reply aloud using the selected engine.</p></div>
+                  <label class="switch"><input data-setting="autoSpeak" type="checkbox" aria-label="Speak assistant responses" /><span class="slider"></span><span class="switch-state"></span></label>
+                </div>
+              </div>
+              <div class="audition-row" data-search-item data-title="Audition voice" data-desc="Play a short sample with the selected speech engine and hear the result." data-keywords="audition test voice sample playback speaker listen">
+                <div class="audition-copy"><b>Audition the selected voice</b><p id="voice-status" role="status" aria-live="polite">Pick an engine, then play a short sample.</p></div>
+                <div class="button-row">
+                  <button type="button" class="btn btn-primary" id="voice-test">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4h3l4 3.5v-11L8 10H5Z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>
+                    <span id="voice-test-label">Audition voice</span>
+                  </button>
+                  <button type="button" class="btn btn-secondary hidden" id="voice-test-stop">Stop playback</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- AI BRAINS OVERVIEW -->
+        <section class="page hidden" data-page="brains">
+          <div class="stack">
+            <article class="card brain-hero">
+              <div class="brain-current">
+                <span class="eyebrow">Active AI brain</span>
+                <div class="brain-current-row">
+                  <span class="logo-tile xl"><img id="active-brain-logo" src="assets/logos/gemini.svg" alt="" /></span>
+                  <div class="brain-current-copy"><h2 id="active-brain-name">Google Gemini</h2><p id="active-brain-desc">Balanced multimodal reasoning with computer use.</p></div>
+                  <span class="badge badge-accent" id="active-brain-model">gemini-3.5-flash-lite</span>
+                </div>
+              </div>
+              <div class="brain-switch">
+                <label class="field" for="primary-provider">
+                  <span>Switch active brain</span>
+                  <select id="primary-provider" data-search-item data-title="Active AI brain" data-desc="Choose which provider receives tasks and runs computer-control plans." data-keywords="active brain primary provider switch ai model assistant">
+                    <option value="codex">Codex / ChatGPT</option>
+                    <option value="gemini">Google Gemini</option>
+                    <option value="openai">OpenAI API</option>
+                    <option value="anthropic">Claude</option>
+                    <option value="openrouter">OpenRouter</option>
+                    <option value="deepseek">DeepSeek</option>
+                    <option value="ollama">Ollama local</option>
+                  </select>
+                </label>
+                <p class="field-note"><b>One brain at a time.</b> Switching asks for confirmation, cancels any running task, and keeps other connected providers on standby.</p>
+              </div>
+            </article>
+            <div class="section-title-row"><div><h2>Providers</h2><p>Connect as many as you like. Only the active brain can receive tasks or run computer-control plans.</p></div></div>
+            <div class="provider-tiles" id="brains-grid"></div>
+          </div>
+        </section>
+
+        <!-- AI PROVIDER PAGES -->
+        <section class="page hidden" data-page="codex">
+          <div class="stack">
+            <article class="card provider-hero" data-provider="codex">
+              <div class="provider-hero-top">
+                <div class="provider-identity">
+                  <span class="logo-tile xl"><img src="assets/logos/openai.svg" alt="" /></span>
+                  <div><p class="eyebrow">AI brain</p><h2>Codex / ChatGPT</h2><p>Uses the official Codex CLI sign-in flow. Marjin never asks for passwords or browser cookies, and no key is stored for Codex.</p></div>
+                </div>
+                <div class="provider-hero-actions">
+                  <span class="status-badge" data-status="codex">Checking…</span>
+                  <button type="button" class="btn btn-secondary btn-sm" data-make-active="codex">Set as active brain</button>
+                </div>
+              </div>
+              <div class="status-strip">
+                <div><b id="codex-status">Checking official Codex CLI…</b><p>Install and sign in to Codex separately, then refresh this status.</p></div>
+                <button type="button" class="btn btn-secondary btn-sm" id="codex-refresh">Refresh status</button>
+              </div>
+              <p class="inline-message" data-provider-msg="codex" role="status"></p>
+              <p class="agent-state" data-agent-status="codex">Standby · only the active brain receives tasks.</p>
+            </article>
+            <div class="grid two">
+              <article class="card">
+                <div class="card-head"><div><h2>Reasoning effort</h2><p>Sets how much reasoning effort supported Codex runs may use.</p></div></div>
+                <label class="field" for="reasoning-effort"><span>Effort level</span>
+                  <select id="reasoning-effort" data-setting="reasoningEffort">
+                    <option value="low">Low · faster replies</option>
+                    <option value="medium">Medium · balanced</option>
+                    <option value="high">High · deeper reasoning</option>
+                  </select>
+                  <small>Saved with your preferences and kept for supported Codex runs.</small>
+                </label>
+              </article>
+              <article class="card">
+                <div class="card-head"><div><h2>Model</h2><p>Choose the Codex model Marjin requests when Codex is active.</p></div></div>
+                <label class="field" for="model-codex"><span>Codex model</span><select id="model-codex" data-model="codex"></select><small>Availability depends on the installed CLI and your signed-in account.</small></label>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="page hidden" data-page="openai">
+          <div class="stack">
+            <article class="card provider-hero" data-provider="openai">
+              <div class="provider-hero-top">
+                <div class="provider-identity">
+                  <span class="logo-tile xl"><img src="assets/logos/openai.svg" alt="" /></span>
+                  <div><p class="eyebrow">AI brain</p><h2>OpenAI API</h2><p>Connect directly with an OpenAI API key. Models are discovered dynamically from your account, including tool calling and vision on compatible models.</p></div>
+                </div>
+                <div class="provider-hero-actions">
+                  <span class="status-badge" data-status="openai">Not connected</span>
+                  <button type="button" class="btn btn-secondary btn-sm" data-make-active="openai">Set as active brain</button>
+                </div>
+              </div>
+              <p class="agent-state" data-agent-status="openai">Standby · only the active brain receives tasks.</p>
+            </article>
+            <div class="grid two">
+              <article class="card">
+                <div class="card-head"><div><h2>API key</h2><p>Encrypted with Windows secure storage and never synced to Google Drive.</p></div></div>
+                <div class="form-field">
+                  <label for="key-openai">OpenAI API key</label>
+                  <div class="input-affix">
+                    <input id="key-openai" data-key="openai" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…" />
+                    <button type="button" class="reveal-key" data-reveal="openai" aria-label="Show OpenAI API key">Show</button>
+                  </div>
+                </div>
+                <div class="button-row">
+                  <button type="button" class="btn btn-primary btn-sm" data-save-key="openai">Save key</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-test-provider="openai">Test &amp; load models</button>
+                  <button type="button" class="btn btn-danger-ghost btn-sm" data-remove-key="openai">Remove</button>
+                </div>
+                <p class="inline-message" data-provider-msg="openai" role="status"></p>
+              </article>
+              <article class="card">
+                <div class="card-head"><div><h2>Model</h2><p>Save a key and test the connection to refresh available models.</p></div></div>
+                <label class="field" for="model-openai"><span>OpenAI model</span><select id="model-openai" data-model="openai"></select><small>Common models are shown before a connection test; your account catalogue replaces them after testing.</small></label>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="page hidden" data-page="gemini">
+          <div class="stack">
+            <article class="card provider-hero" data-provider="gemini">
+              <div class="provider-hero-top">
+                <div class="provider-identity">
+                  <span class="logo-tile xl"><img src="assets/logos/gemini.svg" alt="" /></span>
+                  <div><p class="eyebrow">AI brain · default</p><h2>Google Gemini</h2><p>Balanced multimodal reasoning with screenshot and computer-use support. Gemini API access is separate from Google account sign-in.</p></div>
+                </div>
+                <div class="provider-hero-actions">
+                  <span class="status-badge" data-status="gemini">Not connected</span>
+                  <button type="button" class="btn btn-secondary btn-sm" data-make-active="gemini">Set as active brain</button>
+                </div>
+              </div>
+              <p class="agent-state" data-agent-status="gemini">Standby · only the active brain receives tasks.</p>
+            </article>
+            <div class="grid two">
+              <article class="card">
+                <div class="card-head"><div><h2>API key</h2><p>Stored securely on this PC with Windows secure storage.</p></div></div>
+                <div class="form-field">
+                  <label for="key-gemini">Gemini API key</label>
+                  <div class="input-affix">
+                    <input id="key-gemini" data-key="gemini" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…" />
+                    <button type="button" class="reveal-key" data-reveal="gemini" aria-label="Show Gemini API key">Show</button>
+                  </div>
+                </div>
+                <div class="button-row">
+                  <button type="button" class="btn btn-primary btn-sm" data-save-key="gemini">Save key</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-test-provider="gemini">Test &amp; load models</button>
+                  <button type="button" class="btn btn-danger-ghost btn-sm" data-remove-key="gemini">Remove</button>
+                </div>
+                <p class="inline-message" data-provider-msg="gemini" role="status"></p>
+              </article>
+              <article class="card">
+                <div class="card-head"><div><h2>Model</h2><p>Gemini 3.5 Flash Lite is the tuned default for Marjin.</p></div></div>
+                <label class="field" for="model-gemini"><span>Gemini model</span><select id="model-gemini" data-model="gemini"></select><small>Unknown models are never assumed to support screenshots or tools.</small></label>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="page hidden" data-page="claude">
+          <div class="stack">
+            <article class="card provider-hero" data-provider="anthropic">
+              <div class="provider-hero-top">
+                <div class="provider-identity">
+                  <span class="logo-tile xl"><img src="assets/logos/anthropic.svg" alt="" /></span>
+                  <div><p class="eyebrow">AI brain</p><h2>Claude</h2><p>Anthropic's Claude models with a native tool-use request boundary. Marjin validates every computer-control action locally before anything runs.</p></div>
+                </div>
+                <div class="provider-hero-actions">
+                  <span class="status-badge" data-status="anthropic">Not connected</span>
+                  <button type="button" class="btn btn-secondary btn-sm" data-make-active="anthropic">Set as active brain</button>
+                </div>
+              </div>
+              <p class="agent-state" data-agent-status="anthropic">Standby · only the active brain receives tasks.</p>
+            </article>
+            <div class="grid two">
+              <article class="card">
+                <div class="card-head"><div><h2>API key</h2><p>Encrypted with Windows secure storage and never synced.</p></div></div>
+                <div class="form-field">
+                  <label for="key-anthropic">Anthropic API key</label>
+                  <div class="input-affix">
+                    <input id="key-anthropic" data-key="anthropic" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" />
+                    <button type="button" class="reveal-key" data-reveal="anthropic" aria-label="Show Anthropic API key">Show</button>
+                  </div>
+                </div>
+                <div class="button-row">
+                  <button type="button" class="btn btn-primary btn-sm" data-save-key="anthropic">Save key</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-test-provider="anthropic">Test &amp; load models</button>
+                  <button type="button" class="btn btn-danger-ghost btn-sm" data-remove-key="anthropic">Remove</button>
+                </div>
+                <p class="inline-message" data-provider-msg="anthropic" role="status"></p>
+              </article>
+              <article class="card">
+                <div class="card-head"><div><h2>Model</h2><p>Claude Sonnet is tuned for tool workflows; Haiku is faster for simple chat.</p></div></div>
+                <label class="field" for="model-anthropic"><span>Claude model</span><select id="model-anthropic" data-model="anthropic"></select><small>Models are refreshed from Anthropic after a successful connection test.</small></label>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="page hidden" data-page="openrouter">
+          <div class="stack">
+            <article class="card provider-hero" data-provider="openrouter">
+              <div class="provider-hero-top">
+                <div class="provider-identity">
+                  <span class="logo-tile xl"><img src="assets/logos/openrouter.svg" alt="" /></span>
+                  <div><p class="eyebrow">AI brain</p><h2>OpenRouter</h2><p>One key for a large catalogue of models. Refresh the live catalogue, then filter locally by model name or capability.</p></div>
+                </div>
+                <div class="provider-hero-actions">
+                  <span class="status-badge" data-status="openrouter">Not connected</span>
+                  <button type="button" class="btn btn-secondary btn-sm" data-make-active="openrouter">Set as active brain</button>
+                </div>
+              </div>
+              <p class="agent-state" data-agent-status="openrouter">Standby · only the active brain receives tasks.</p>
+            </article>
+            <div class="grid two">
+              <article class="card">
+                <div class="card-head"><div><h2>API key</h2><p>Get a key at openrouter.ai/keys. It stays encrypted on this PC.</p></div></div>
+                <div class="form-field">
+                  <label for="key-openrouter">OpenRouter API key</label>
+                  <div class="input-affix">
+                    <input id="key-openrouter" data-key="openrouter" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-…" />
+                    <button type="button" class="reveal-key" data-reveal="openrouter" aria-label="Show OpenRouter API key">Show</button>
+                  </div>
+                </div>
+                <div class="button-row">
+                  <button type="button" class="btn btn-primary btn-sm" data-save-key="openrouter">Save key</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-test-provider="openrouter">Refresh catalogue</button>
+                  <button type="button" class="btn btn-danger-ghost btn-sm" data-remove-key="openrouter">Remove</button>
+                </div>
+                <p class="inline-message" data-provider-msg="openrouter" role="status"></p>
+              </article>
+              <article class="card">
+                <div class="card-head"><div><h2>Model catalogue</h2><p>Capabilities come from OpenRouter and decide whether computer control is allowed.</p></div></div>
+                <label class="field" for="openrouter-search"><span>Search models</span><input id="openrouter-search" class="catalog-search" type="search" placeholder="Filter by name, ID, or capability…" autocomplete="off" spellcheck="false" /><small id="openrouter-count">Connect to load the catalogue.</small></label>
+                <label class="field" for="model-openrouter"><span>Selected model</span><select id="model-openrouter" data-model="openrouter"></select></label>
+                <p class="inline-message capability-note" id="openrouter-capability"></p>
+                <p class="inline-message" id="openrouter-diagnostic" role="status">Connection diagnostics appear here.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="page hidden" data-page="deepseek">
+          <div class="stack">
+            <article class="card provider-hero" data-provider="deepseek">
+              <div class="provider-hero-top">
+                <div class="provider-identity">
+                  <span class="logo-tile xl"><img src="assets/logos/deepseek.svg" alt="" /></span>
+                  <div><p class="eyebrow">AI brain</p><h2>DeepSeek</h2><p>Connect with a DeepSeek API key for fast chat and reasoning workflows. Primarily text and tool workflows; check model capabilities before visual tasks.</p></div>
+                </div>
+                <div class="provider-hero-actions">
+                  <span class="status-badge" data-status="deepseek">Not connected</span>
+                  <button type="button" class="btn btn-secondary btn-sm" data-make-active="deepseek">Set as active brain</button>
+                </div>
+              </div>
+              <p class="agent-state" data-agent-status="deepseek">Standby · only the active brain receives tasks.</p>
+            </article>
+            <div class="grid two">
+              <article class="card">
+                <div class="card-head"><div><h2>API key</h2><p>Encrypted with Windows secure storage and never synced.</p></div></div>
+                <div class="form-field">
+                  <label for="key-deepseek">DeepSeek API key</label>
+                  <div class="input-affix">
+                    <input id="key-deepseek" data-key="deepseek" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…" />
+                    <button type="button" class="reveal-key" data-reveal="deepseek" aria-label="Show DeepSeek API key">Show</button>
+                  </div>
+                </div>
+                <div class="button-row">
+                  <button type="button" class="btn btn-primary btn-sm" data-save-key="deepseek">Save key</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-test-provider="deepseek">Test &amp; load models</button>
+                  <button type="button" class="btn btn-danger-ghost btn-sm" data-remove-key="deepseek">Remove</button>
+                </div>
+                <p class="inline-message" data-provider-msg="deepseek" role="status"></p>
+              </article>
+              <article class="card">
+                <div class="card-head"><div><h2>Model</h2><p>Choose between chat and reasoning models.</p></div></div>
+                <label class="field" for="model-deepseek"><span>DeepSeek model</span><select id="model-deepseek" data-model="deepseek"></select><small>Model list refreshes from DeepSeek after a successful test.</small></label>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="page hidden" data-page="ollama">
+          <div class="stack">
+            <article class="card provider-hero" data-provider="ollama">
+              <div class="provider-hero-top">
+                <div class="provider-identity">
+                  <span class="logo-tile xl"><img src="assets/logos/ollama.svg" alt="" /></span>
+                  <div><p class="eyebrow">AI brain · local</p><h2>Ollama</h2><p>Discover models already installed on your local Ollama server. Everything stays on this PC; Marjin never pulls a model without your request.</p></div>
+                </div>
+                <div class="provider-hero-actions">
+                  <span class="status-badge" data-status="ollama">Not detected</span>
+                  <button type="button" class="btn btn-secondary btn-sm" data-make-active="ollama">Set as active brain</button>
+                </div>
+              </div>
+              <p class="agent-state" data-agent-status="ollama">Standby · only the active brain receives tasks.</p>
+            </article>
+            <div class="grid two">
+              <article class="card">
+                <div class="card-head"><div><h2>Local server</h2><p>Connect to the Ollama server running on this PC.</p></div></div>
+                <label class="field" for="ollama-url"><span>Server address</span><input id="ollama-url" class="text-input" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:11434" /><small>Only loopback addresses are allowed for local discovery.</small></label>
+                <div class="button-row">
+                  <button type="button" class="btn btn-primary btn-sm" data-test-provider="ollama">Discover models</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="ollama-download">Download Ollama</button>
+                </div>
+                <p class="inline-message" id="ollama-message" role="status">No connection checked yet.</p>
+                <p class="field-note">No Ollama installed? The button downloads the official Windows installer and opens it. Large models above 16 GB may need significant memory.</p>
+              </article>
+              <article class="card">
+                <div class="card-head"><div><h2>Installed model</h2><p>Only models reported by your local server can be selected.</p></div></div>
+                <label class="field" for="model-ollama"><span>Ollama model</span><select id="model-ollama" data-model="ollama"></select><small>If the list is empty, start Ollama and run <code>ollama pull &lt;model&gt;</code> in a terminal.</small></label>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTROL & PRIVACY PAGES -->
+        <section class="page hidden" data-page="computer">
+          <div class="stack">
+            <article class="card">
+              <div class="card-head">
+                <div><h2>Validated computer actions</h2><p>Actions are allowlisted and checked in the main process. There is no unrestricted shell tool — mouse, keyboard, window, URL, and allowlisted app actions only.</p></div>
+                <span class="badge badge-quiet">Local safety boundary</span>
+              </div>
+              <div class="setting-list">
+                <div class="setting-row">
+                  <div class="setting-copy"><b>Enable computer actions</b><p>Allows the active AI brain to request validated mouse, keyboard, window, URL, and allowlisted application actions.</p></div>
+                  <label class="switch"><input data-computer-setting="enabled" type="checkbox" aria-label="Enable computer actions" /><span class="slider"></span><span class="switch-state"></span></label>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-copy"><b>Ask before sensitive actions</b><p>Keep confirmation prompts for typing, launching apps, opening URLs, messaging, installation, and security-changing work.</p></div>
+                  <label class="switch"><input data-computer-setting="showConfirmations" type="checkbox" aria-label="Ask before sensitive actions" /><span class="slider"></span><span class="switch-state"></span></label>
+                </div>
+              </div>
+            </article>
+            <div class="callout callout-info">
+              <div><b>Layered permissions</b><p>Computer Control only opens the action boundary. Live Mode separately governs screenshots, and every sensitive step can still require your confirmation.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page hidden" data-page="live">
+          <div class="stack">
+            <article class="card">
+              <div class="card-head">
+                <div><h2>Screenshot &amp; capture boundary</h2><p>When Live Mode is off, every screenshot route is blocked. When on, only authorized captures are permitted and are deleted after six hours.</p></div>
+                <span class="status-badge" id="live-status">Off</span>
+              </div>
+              <div class="setting-list">
+                <div class="setting-row">
+                  <div class="setting-copy"><b>Enable Live Mode</b><p>The pill notch reflects the real backend state. Turning this off cancels the capture boundary immediately.</p></div>
+                  <label class="switch"><input data-setting="liveMode" type="checkbox" aria-label="Enable Live Mode" /><span class="slider"></span><span class="switch-state"></span></label>
+                </div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-head">
+                <div><h2>Test the capture policy</h2><p>Captures require a reason and an explicit authorization path; they are never taken silently.</p></div>
+              </div>
+              <div class="audition-row">
+                <div class="audition-copy"><b>Authorized test screenshot</b><p id="capture-status" role="status" aria-live="polite">No test capture requested yet.</p></div>
+                <button type="button" class="btn btn-secondary" id="capture-test">Capture authorized test screenshot</button>
+              </div>
+            </article>
+            <div class="callout callout-info">
+              <div><b>What happens to captures?</b><p>Authorized captures stay in the local Live Mode folder for up to six hours, then expire. Nothing is uploaded by the capture service itself.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page hidden" data-page="google">
+          <div class="stack">
+            <article class="card">
+              <div class="card-head">
+                <div class="provider-identity">
+                  <span class="logo-tile xl"><img src="assets/logos/gemini.svg" alt="" /></span>
+                  <div><h2>Google account &amp; settings sync</h2><p>Connect a Google account to synchronize supported Marjin preferences across devices through your private Drive app data folder.</p></div>
+                </div>
+                <span class="status-badge" id="google-nav-status">Not connected</span>
+              </div>
+              <div class="status-strip">
+                <div><b id="google-account-heading">Not connected</b><p id="google-account-detail">Settings sync is off until you connect Google.</p><p class="inline-message" id="google-sync-status" role="status">Not connected</p></div>
+                <div class="button-row">
+                  <button type="button" class="btn btn-primary btn-sm" id="google-login-secondary">Sign in with Google</button>
+                  <button type="button" class="btn btn-danger-ghost btn-sm" id="google-sign-out">Sign out</button>
+                </div>
+              </div>
+              <p class="field-note">Changes upload automatically after a short pause. Signing out removes this device's tokens and stops sync.</p>
+            </article>
+            <div class="grid two">
+              <article class="card">
+                <div class="card-head"><div><h2>Synced across devices</h2><p>These preferences follow your Google account.</p></div></div>
+                <ul class="check-list">
+                  <li>Appearance, theme, and colours</li>
+                  <li>Selected AI provider and models</li>
+                  <li>Reasoning effort preference</li>
+                  <li>Voice engine and voice preferences</li>
+                </ul>
+              </article>
+              <article class="card">
+                <div class="card-head"><div><h2>Stays on this device</h2><p>Private or machine-specific data is never uploaded by settings sync.</p></div></div>
+                <ul class="check-list check-list-safe">
+                  <li>API keys and OAuth tokens</li>
+                  <li>Local model paths and downloads</li>
+                  <li>Live Mode and capture settings</li>
+                  <li>Computer Control permissions</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">Settings save automatically on this device. API keys are encrypted with Windows secure storage and never sync.</footer>
+      </div>
+    </main>
+  </div>
+  <script src="settings.js"></script>
+  <script src="settings-search.js"></script>
+  <script src="settings-brains.js"></script>
+  <script src="settings-voice.js"></script>
+  <script src="settings-pages.js"></script>
+</body>
+</html>

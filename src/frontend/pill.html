@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https: http://127.0.0.1:*;" />
+  <title>Marjin</title>
+  <link rel="stylesheet" href="pill.css" />
+</head>
+<body>
+  <main class="pill-shell" id="pill-shell" aria-label="Marjin assistant">
+    <div class="live-notch interactive-zone" id="live-notch" aria-live="polite" title="Live Mode is off"><span></span><b id="live-notch-label">Live mode on · Press Shift+Esc to stop</b></div>
+    <div class="flame-wrap interactive-zone" aria-hidden="true">
+      <div class="flame-float">
+        <img class="flame" src="assets/marjin-flame-reactive.svg" alt="" />
+        <span class="gemini-avatar" aria-label="Gemini avatar">✦</span>
+        <img class="mascot-custom-image" id="mascot-custom-image" alt="" />
+        <video class="mascot-custom-video" id="mascot-custom-video" muted loop playsinline></video>
+      </div>
+    </div>
+    <section class="pill interactive-zone" id="pill" aria-label="Marjin command bar">
+      <div class="pill-response" id="pill-response" aria-live="polite">
+        <div class="pill-response-inner">
+          <div class="pill-response-header">
+            <div class="pill-response-brand">
+              <span class="pill-avatar avatar-fire"><img src="assets/marjin-flame-reactive.svg" alt="Marjin" /></span>
+               <span class="pill-avatar avatar-orb" aria-label="Marjin audio avatar"><i></i></span>
+              <img class="avatar-custom" id="avatar-custom-image" alt="Custom assistant avatar" />
+              <video class="avatar-custom-video" id="avatar-custom-video" muted loop playsinline></video>
+              <span class="gemini-avatar" aria-hidden="true">✦</span>
+              <span class="ai-marker">Ai:</span>
+            </div>
+            <span class="pill-status-chip" id="status" aria-live="polite">Ready</span>
+            <button type="button" class="pill-close" id="close-pill" aria-label="Close expanded pill" title="Hide Marjin (keeps running in tray)">×</button>
+          </div>
+          <div class="pill-response-body" id="assistant-output"></div>
+        </div>
+      </div>
+      <form class="pill-form" id="task-form">
+        <input id="task-input" autofocus autocomplete="off" placeholder="Type here..." aria-label="Message Marjin" />
+        <span class="compact-status" id="compact-status" aria-live="polite"></span>
+        <button type="submit" id="send-btn" aria-label="Send">➤</button>
+        <button type="button" id="stop-btn" class="stop-btn" aria-label="Stop task" title="Stop (Shift+Esc)" hidden>■</button>
+        <button type="button" id="settings" aria-label="Settings">⚙</button>
+      </form>
+    </section>
+  </main>
+  <script src="pill.js"></script>
+</body>
+</html>

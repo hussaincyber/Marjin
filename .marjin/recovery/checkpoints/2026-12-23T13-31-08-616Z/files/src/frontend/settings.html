@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https: http://127.0.0.1:*;" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Marjin Settings</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="../../GUI-References/official icon 2.png" alt="" /><strong>Marjin</strong><span>Settings</span></div>
+    <div class="header-note" id="save-status" role="status">Saved locally</div>
+  </header>
+  <div class="layout">
+    <nav aria-label="Settings sections">
+      <section class="account">
+        <div class="avatar" id="avatar">A</div>
+        <div class="account-copy"><b id="account-name">Not signed in</b><small id="account-email">Connect with Google</small></div>
+        <button id="google-login" class="small-button">Sign in</button>
+      </section>
+      <label class="search-field"><span class="sr-only">Search settings</span><input id="search" placeholder="Search settings…" aria-label="Search settings" /></label>
+      <button class="nav active" data-section="general"><span>General</span><small>Startup and behavior</small></button>
+      <button class="nav" data-section="appearance"><span>Appearance</span><small>Theme and pill design</small></button>
+      <button class="nav" data-section="codex"><span class="nav-row"><img class="provider-logo" src="assets/logos/openai.svg" alt="" />Codex</span><small>Official ChatGPT sign-in</small></button>
+      <button class="nav" data-section="openai"><span class="nav-row"><img class="provider-logo" src="assets/logos/openai.svg" alt="" />OpenAI API</span><small>GPT &amp; reasoning models</small></button>
+      <button class="nav" data-section="gemini"><span class="nav-row"><img class="provider-logo" src="assets/logos/gemini.svg" alt="" />Gemini</span><small>Google API connection</small></button>
+      <button class="nav" data-section="claude"><span class="nav-row"><img class="provider-logo" src="assets/logos/anthropic.svg" alt="" />Claude</span><small>Computer-use compatible</small></button>
+      <button class="nav" data-section="openrouter"><span class="nav-row"><img class="provider-logo" src="assets/logos/openrouter.svg" alt="" />OpenRouter</span><small>Searchable model catalogue</small></button>
+      <button class="nav" data-section="deepseek"><span class="nav-row"><img class="provider-logo" src="assets/logos/deepseek.svg" alt="" />DeepSeek</span><small>Chat &amp; reasoning API</small></button>
+      <button class="nav" data-section="ollama"><span class="nav-row"><img class="provider-logo" src="assets/logos/ollama.svg" alt="" />Ollama</span><small>Local models and downloads</small></button>
+      <button class="nav" data-section="elevenlabs"><span class="nav-row"><img class="provider-logo" src="assets/logos/elevenlabs.svg" alt="" />ElevenLabs</span><small>Streaming voice output</small></button>
+      <button class="nav" data-section="computer"><span>Computer Control</span><small>Validated actions</small></button>
+      <button class="nav" data-section="live"><span>Live Mode</span><small>Screenshot boundary</small></button>
+      <button class="nav" data-section="google"><span>Google account</span><small>Account &amp; sync</small></button>
+      <div class="about"><b>Marjin 1.0</b><small>Local-first desktop assistant</small></div>
+    </nav>
+    <main>
+      <div class="page-heading"><div><p class="eyebrow">Control center</p><h1 id="section-title">General</h1><p id="section-subtitle">Configure system behavior and startup preferences.</p></div></div>
+      <hr />
+
+      <section class="settings-section" data-page="general">
+        <div class="section-heading"><div><h2>Startup &amp; background</h2><p>Marjin stays available from the Windows tray and never runs arbitrary shell commands.</p></div></div>
+        <div class="card-grid two">
+          <div class="setting-card"><div><b>Launch at system startup</b><p>Open Marjin automatically when you sign in to Windows.</p></div><label class="switch"><input data-setting="launchOnStartup" type="checkbox" /><span class="slider"></span><span class="switch-state"></span></label></div>
+          <div class="setting-card"><div><b>Keep running in the tray</b><p>Keep the assistant available after hiding the floating pill.</p></div><label class="switch"><input data-setting="keepInTray" type="checkbox" /><span class="slider"></span><span class="switch-state"></span></label></div>
+        </div>
+        <div class="section-heading"><div><h2>Assistant trigger</h2><p>The global shortcut works even when Marjin is not focused.</p></div></div>
+        <div class="card-grid two">
+          <label class="field-card"><span>Global shortcut</span><select data-setting="shortcut"><option value="CommandOrControl+Space">Ctrl + Space</option><option value="Alt+Space">Alt + Space</option><option value="CommandOrControl+Shift+Space">Ctrl + Shift + Space</option></select></label>
+          <label class="field-card"><span>Active AI brain</span><select id="primary-provider"><option value="codex">Codex / ChatGPT</option><option value="gemini">Google Gemini</option><option value="openai">OpenAI API</option><option value="anthropic">Claude</option><option value="openrouter">OpenRouter</option><option value="deepseek">DeepSeek</option><option value="ollama">Ollama local</option></select><small>Only this provider can receive tasks or execute computer-control plans. Other providers can remain connected without being active.</small></label>
+        </div>
+      </section>
+
+      <section class="settings-section hidden" data-page="appearance">
+        <div class="section-heading"><div><h2>Appearance</h2><p>Keep the Marjin flame and floating pill recognizable while adjusting the presentation.</p></div></div>
+        <div class="card-grid two">
+          <label class="field-card"><span>Theme</span><select data-setting="theme"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System default</option></select></label>
+          <label class="field-card"><span>Interface transparency</span><output id="transparency-output">100%</output><input data-setting="transparency" id="transparency" type="range" min="50" max="100" step="1" /></label>
+          <label class="field-card"><span>Interface text size</span><output id="font-size-output">100%</output><input data-setting="fontSize" id="font-size" type="range" min="85" max="125" step="1" /></label>
+          <label class="field-card"><span>Pill size</span><output id="pill-scale-output">100%</output><input data-setting="pillScale" id="pill-scale" type="range" min="80" max="125" step="1" /></label>
+          <label class="field-card"><span>Mascot size</span><output id="mascot-scale-output">100%</output><input data-setting="mascotScale" id="mascot-scale" type="range" min="70" max="140" step="1" /></label>
+          <div class="setting-card"><div><b>Mascot animation</b><p>Keep the subtle idle flame movement enabled.</p></div><label class="switch"><input data-setting="mascotAnimation" type="checkbox" /><span class="slider"></span><span class="switch-state"></span></label></div>
+          <div class="setting-card"><div><b>Reduced motion</b><p>Disable non-essential movement and transitions.</p></div><label class="switch"><input data-setting="reducedMotion" type="checkbox" /><span class="slider"></span><span class="switch-state"></span></label></div>
+        </div>
+        <div class="color-grid">
+          <label class="color-card"><span>Accent color</span><input data-setting="accent" id="accent" type="color" /><input data-color-text="accent" aria-label="Accent color hexadecimal value" maxlength="7" /></label>
+          <label class="color-card"><span>Primary interface</span><input data-setting="primaryColor" id="primary-color" type="color" /><input data-color-text="primaryColor" aria-label="Primary color hexadecimal value" maxlength="7" /></label>
+          <label class="color-card"><span>Secondary interface</span><input data-setting="secondaryColor" id="secondary-color" type="color" /><input data-color-text="secondaryColor" aria-label="Secondary color hexadecimal value" maxlength="7" /></label>
+        </div>
+        <div class="preset-row"><span>Accent presets</span><button class="preset" data-color="#ff8510" style="--preset:#ff8510" aria-label="Orange accent"></button><button class="preset" data-color="#6c7bff" style="--preset:#6c7bff" aria-label="Indigo accent"></button><button class="preset" data-color="#22c58b" style="--preset:#22c58b" aria-label="Green accent"></button></div>
+      </section>
+
+      <section class="settings-section hidden" data-page="codex">
+        <div class="section-heading"><div><h2>Codex / ChatGPT</h2><p>Marjin detects the official Codex CLI and uses its own sign-in flow. Passwords and browser cookies are never requested.</p></div></div>
+        <div class="setting-card"><div><b id="codex-status">Checking official Codex CLI…</b><p>Install and authenticate Codex separately, then refresh this status. Reasoning configuration is kept here for future supported Codex runs.</p></div><button id="codex-refresh">Refresh status</button></div>
+        <label class="field-card compact"><span>Reasoning effort</span><select data-setting="reasoningEffort"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+        <div class="provider-card" data-provider="codex"><span class="agent-state" data-agent-status="codex">Available when the official CLI is signed in</span></div>
+      </section>
+
+      <section class="settings-section hidden" data-page="openai">
+        <div class="section-heading"><div><h2>OpenAI API</h2><p>Connect directly using an OpenAI API key. Models are discovered dynamically from your account.</p></div></div>
+        <article class="provider-card" data-provider="openai"><div class="provider-top"><div class="provider-brand-row"><img class="provider-logo lg" src="assets/logos/openai.svg" alt="" /><div><h3>OpenAI API</h3><p>Supports native tool calling and vision on compatible models.</p></div></div><span class="connection-status" data-status="openai">Not connected</span></div><label class="key-field">API key<input data-key="openai" type="password" autocomplete="off" placeholder="Paste an OpenAI API key" /><button type="button" class="reveal-key" data-reveal="openai">Show</button></label><div class="provider-actions"><button data-save-key="openai">Save key</button><button class="quiet" data-remove-key="openai">Remove</button><button class="quiet" data-test-provider="openai">Test &amp; load models</button></div><label class="field-card compact"><span>Model<select data-model="openai"></select></span></label><p class="agent-state" data-agent-status="openai">Connected providers are inactive unless selected as the active brain.</p></article>
+      </section>
+
+      <section class="settings-section hidden" data-page="gemini">
+        <div class="section-heading"><div><h2>Google Gemini</h2><p>Gemini API access is separate from Google account sign-in.</p></div></div>
+        <article class="provider-card" data-provider="gemini"><div class="provider-top"><div class="provider-brand-row"><img class="provider-logo lg" src="assets/logos/gemini.svg" alt="" /><div><h3>Gemini API</h3><p>API key is encrypted with Windows secure storage.</p></div></div><span class="connection-status" data-status="gemini">Not connected</span></div><label class="key-field">API key<input data-key="gemini" type="password" autocomplete="off" placeholder="Paste a Gemini API key" /><button type="button" class="reveal-key" data-reveal="gemini">Show</button></label><div class="provider-actions"><button data-save-key="gemini">Save key</button><button class="quiet" data-remove-key="gemini">Remove</button><button class="quiet" data-test-provider="gemini">Test connection</button></div><p class="agent-state" data-agent-status="gemini">Connected providers are inactive unless selected as the active brain.</p></article>
+      </section>
+
+      <section class="settings-section hidden" data-page="claude">
+        <div class="section-heading"><div><h2>Claude</h2><p>Claude can return computer-use tool requests. Marjin validates each action locally.</p></div></div>
+        <article class="provider-card" data-provider="anthropic"><div class="provider-top"><div class="provider-brand-row"><img class="provider-logo lg" src="assets/logos/anthropic.svg" alt="" /><div><h3>Anthropic API</h3><p>Native tool-use compatible request boundary.</p></div></div><span class="connection-status" data-status="anthropic">Not connected</span></div><label class="key-field">API key<input data-key="anthropic" type="password" autocomplete="off" placeholder="Paste an Anthropic API key" /><button type="button" class="reveal-key" data-reveal="anthropic">Show</button></label><div class="provider-actions"><button data-save-key="anthropic">Save key</button><button class="quiet" data-remove-key="anthropic">Remove</button><button class="quiet" data-test-provider="anthropic">Test &amp; load models</button></div><label class="field-card compact"><span>Model<select data-model="anthropic"></select></span></label><p class="agent-state" data-agent-status="anthropic">Connected providers are inactive unless selected as the active brain.</p></article>
+      </section>
+
+      <section class="settings-section hidden" data-page="openrouter">
+        <div class="section-heading"><div><h2>OpenRouter</h2><p>Refreshes the provider's live catalogue, then filter it locally by model name or capability.</p></div></div>
+        <article class="provider-card" data-provider="openrouter"><div class="provider-top"><div class="provider-brand-row"><img class="provider-logo lg" src="assets/logos/openrouter.svg" alt="" /><div><h3>OpenRouter</h3><p>Models, capabilities, and pricing are supplied by OpenRouter.</p></div></div><span class="connection-status" data-status="openrouter">Not connected</span></div><label class="key-field">API key<input data-key="openrouter" type="password" autocomplete="off" placeholder="Paste an OpenRouter API key" /><button type="button" class="reveal-key" data-reveal="openrouter">Show</button></label><div class="provider-actions"><button data-save-key="openrouter">Save key</button><button class="quiet" data-remove-key="openrouter">Remove</button><button class="quiet" data-test-provider="openrouter">Refresh catalogue</button></div><input id="openrouter-search" class="catalog-search" placeholder="Search models…" aria-label="Search OpenRouter models" /><label class="field-card compact"><span>Selected model<select data-model="openrouter"></select></span></label><p class="inline-message" id="openrouter-capability"></p><p class="inline-message" id="openrouter-diagnostic" role="status">Connection diagnostics appear here.</p><p class="agent-state" data-agent-status="openrouter">Connected providers are inactive unless selected as the active brain.</p></article>
+      </section>
+
+      <section class="settings-section hidden" data-page="deepseek">
+        <div class="section-heading"><div><h2>DeepSeek</h2><p>Connect directly with a DeepSeek API key for chat and reasoning workflows.</p></div></div>
+        <article class="provider-card" data-provider="deepseek"><div class="provider-top"><div class="provider-brand-row"><img class="provider-logo lg" src="assets/logos/deepseek.svg" alt="" /><div><h3>DeepSeek API</h3><p>Primarily text &amp; tool workflows; check model capabilities before visual tasks.</p></div></div><span class="connection-status" data-status="deepseek">Not connected</span></div><label class="key-field">API key<input data-key="deepseek" type="password" autocomplete="off" placeholder="Paste a DeepSeek API key" /><button type="button" class="reveal-key" data-reveal="deepseek">Show</button></label><div class="provider-actions"><button data-save-key="deepseek">Save key</button><button class="quiet" data-remove-key="deepseek">Remove</button><button class="quiet" data-test-provider="deepseek">Test &amp; load models</button></div><label class="field-card compact"><span>Model<select data-model="deepseek"></select></span></label><p class="agent-state" data-agent-status="deepseek">Connected providers are inactive unless selected as the active brain.</p></article>
+      </section>
+
+      <section class="settings-section hidden" data-page="ollama">
+        <div class="section-heading"><div><h2>Ollama</h2><p>Local-only model discovery. Marjin never downloads a model without your request.</p></div></div>
+        <article class="provider-card" data-provider="ollama"><div class="provider-top"><div><h3>Ollama</h3><p>Installed models are read from the configured local server.</p></div><span class="connection-status" data-status="ollama">Not detected</span></div><label class="field-card compact"><span>Server address<input id="ollama-url" placeholder="http://127.0.0.1:11434" /></span></label><div class="provider-actions"><button data-test-provider="ollama">Discover models</button><button id="ollama-download" class="quiet">Download Ollama</button></div><label class="field-card compact"><span>Installed model<select data-model="ollama"><option value="">Connect to load models</option></select></span></label><p class="inline-message" id="ollama-message">No connection checked yet.</p><p class="agent-state" data-agent-status="ollama">Connected providers are inactive unless selected as the active brain.</p></article>
+      </section>
+
+      <section class="settings-section hidden" data-page="elevenlabs">
+        <div class="section-heading"><div><h2>ElevenLabs</h2><p>Choose ElevenLabs cloud synthesis or Kokoro local synthesis. The selected engine is used for voice auditions and speech requests.</p></div></div>
+        <article class="provider-card"><div class="provider-top"><div><h3>Streaming voice</h3><p id="voice-status">Not connected</p></div><span class="connection-status" data-status="elevenlabs">Not connected</span></div><label class="key-field">API key<input data-key="elevenlabs" type="password" autocomplete="off" placeholder="Paste an ElevenLabs API key" /><button type="button" class="reveal-key" data-reveal="elevenlabs">Show</button></label><div class="provider-actions"><button data-save-key="elevenlabs">Save key</button><button class="quiet" data-test-provider="elevenlabs">Test key</button><button class="quiet" data-remove-key="elevenlabs">Remove</button></div><label class="field-card compact"><span>Voice ID<input id="elevenlabs-voice-id" placeholder="ElevenLabs voice ID" /></span></label><label class="field-card compact"><span>Engine<select id="tts-engine"><option value="elevenlabs">ElevenLabs · Cloud streaming</option><option value="kokoro">Kokoro 82M · Offline</option><option value="linnet" disabled>Linnet EN 35M · Rust</option></select></span></label><label class="field-card compact"><span>Kokoro voice<select id="kokoro-voice"></select></span></label><div class="setting-card"><div><b>Kokoro 82M local model</b><p id="kokoro-model-status">Checking local model files… The model and voice packs are stored on this device.</p></div><button id="kokoro-install">Download &amp; install</button></div><label class="field-card compact"><span>Linnet voice<select id="linnet-voice"><option value="linnet-en-m1">Linnet · Male</option><option value="linnet-en-f1">Linnet · Female</option></select></span></label><div class="setting-card"><div><b>Linnet EN 35M Rust runtime</b><p id="linnet-model-status">Checking local model files and Rust sidecar…</p></div><button id="linnet-install">Download &amp; install</button></div><div class="setting-card"><div><b>Speak assistant responses</b><p>Generate spoken audio after replies. ElevenLabs uses your API plan; Kokoro runs locally after its model is downloaded.</p></div><label class="switch"><input data-setting="autoSpeak" type="checkbox" /><span class="slider"></span><span class="switch-state"></span></label></div><div class="voice-test-row"><button id="voice-test">Audition voice</button><p>Playback stops immediately when you submit another audition.</p></div></article>
+      </section>
+
+      <section class="settings-section hidden" data-page="computer">
+        <div class="section-heading"><div><h2>Computer Control</h2><p>Actions are allowlisted and validated in the main process. There is no unrestricted shell tool.</p></div></div>
+        <div class="setting-card"><div><b>Enable computer actions</b><p>Allows validated mouse, keyboard, window, URL, and allowlisted application actions.</p></div><label class="switch"><input data-computer-setting="enabled" type="checkbox" /><span class="slider"></span><span class="switch-state"></span></label></div>
+        <div class="setting-card"><div><b>Ask before sensitive actions</b><p>Keep confirmation prompts for typing, launching apps, URLs, messaging, installation, and security-changing work.</p></div><label class="switch"><input data-computer-setting="showConfirmations" type="checkbox" /><span class="slider"></span><span class="switch-state"></span></label></div>
+        <p class="inline-message">Supported actions use fixed Windows input APIs. Screenshots are controlled separately under Live Mode.</p>
+      </section>
+
+      <section class="settings-section hidden" data-page="live">
+        <div class="section-heading"><div><h2>Live Mode</h2><p>When off, every screenshot route is blocked. When on, only authorized captures are permitted and are deleted after six hours.</p></div></div>
+        <div class="setting-card"><div><b>Enable Live Mode</b><p>The pill notch reflects the actual backend state. Turning this off cancels the capture boundary immediately.</p></div><label class="switch"><input data-setting="liveMode" type="checkbox" /><span class="slider"></span><span class="switch-state"></span></label></div>
+        <div class="setting-card"><div><b>Capture policy</b><p>Captures require a reason and an explicit authorization path; they are never silently taken.</p></div><span class="connection-status" id="live-status">Off</span></div>
+        <button id="capture-test">Capture authorized test screenshot</button><p id="capture-status" class="inline-message"></p>
+      </section>
+
+      <section class="settings-section hidden" data-page="google">
+        <div class="section-heading"><div><h2>Google account &amp; settings sync</h2><p>Connect a Google account to synchronize supported Marjin preferences across devices. Changes upload automatically after a short pause.</p></div></div>
+        <div class="setting-card integration-card"><div><b id="google-account-heading">Not connected</b><p id="google-account-detail">Settings sync is off until you connect Google.</p><p class="inline-message" id="google-sync-status" role="status">Not connected</p></div><div><button id="google-login-secondary">Sign in with Google</button><button id="google-sign-out" class="quiet">Sign out</button></div></div>
+        <p class="inline-message">Synced: appearance, selected AI provider/models, reasoning preference, and voice preferences. API keys, OAuth tokens, local paths, Live Mode, and computer-control permissions stay on this device.</p>
+      </section>
+      <footer>Settings are saved locally. API keys are encrypted with Windows secure storage.</footer>
+    </main>
+  </div>
+  <script src="settings.js"></script>
+</body>
+</html>

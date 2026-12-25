@@ -1,0 +1,90 @@
+{
+  "name": "marjin",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Marjin Windows AI computer-control assistant",
+  "author": "Marjin",
+  "main": "main.cjs",
+  "scripts": {
+    "dev": "electron .",
+    "test:voice": "node tests/voice-kokoro.mjs",
+    "test:control": "node tests/control-smoke.mjs",
+    "test:gemini": "node tests/gemini-interactions.mjs",
+    "test:provider-tools": "node tests/provider-tool-adapters.mjs",
+    "test:windows-actions": "node tests/windows-actions-live.cjs",
+    "test:safety": "node tests/execution-safety.mjs",
+    "test:live-capture": "electron tests/live-mode-capture.cjs",
+    "test:live-gemini": "electron tests/live-gemini-visual.cjs",
+    "dist": "npm run build:linnet && electron-builder --win nsis",
+    "release:source": "node scripts/create-source-zip.cjs",
+    "test:voice-fixtures": "node tests/voice-engine-fixtures.mjs && node tests/elevenlabs-engine-fixtures.mjs",
+    "test:google-sync": "node tests/google-drive-settings.mjs",
+    "test:openrouter": "node tests/openrouter-connection.mjs",
+    "test:integrations": "npm run test:voice-fixtures && npm run test:kokoro-installer && npm run test:linnet-installer && npm run test:linnet-engine && npm run test:recovery && npm run test:google-sync && npm run test:openrouter && npm run test:elevenlabs-connection && npm run test:authorization && npm run test:settings-security && npm run test:control && npm run test:provider-tools && npm run test:safety && npm run test:gemini",
+    "test:elevenlabs-connection": "node tests/elevenlabs-connection.mjs",
+    "test:authorization": "node tests/ipc-authorization.mjs",
+    "test:settings-security": "node tests/settings-sanitizer.mjs",
+    "test:kokoro-installer": "node tests/kokoro-model-installer.mjs",
+    "test:linnet-installer": "node tests/linnet-model-installer.mjs",
+    "test:linnet-engine": "node tests/linnet-engine.mjs",
+    "build:linnet": "node scripts/build-linnet.cjs",
+    "test:recovery": "node tests/checkpoint-recovery.mjs"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "kokoro-js": "^1.2.1",
+    "whisper.cpp": "^1.0.3"
+  },
+  "allowScripts": {
+    "onnxruntime-node@1.21.0": true,
+    "sharp@0.34.5": true,
+    "protobufjs@7.6.6": true
+  },
+  "build": {
+    "appId": "com.marjin.assistant",
+    "productName": "Marjin",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "src/**/*",
+      "GUI-References/**/*",
+      "node_modules/**/*",
+      "package.json",
+      "README.md",
+      "docs/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "GUI-References/official icon 2.png",
+      "artifactName": "Marjin-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Marjin",
+      "deleteAppDataOnUninstall": false
+    },
+    "extraResources": [
+      {
+        "from": "native/linnet-sidecar/target/release/marjin-linnet-sidecar.exe",
+        "to": "linnet/marjin-linnet-sidecar.exe"
+      }
+    ]
+  }
+}

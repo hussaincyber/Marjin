@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https: http://127.0.0.1:*;" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Welcome to Marjin</title>
+  <link rel="stylesheet" href="onboarding.css" />
+</head>
+<body>
+  <main class="onboarding">
+    <div class="onboarding-brand"><img src="assets/marjin-fire.webp" alt="" /><b>Marjin</b></div>
+    <div class="progress" aria-label="Tutorial progress"><span id="progress-bar"></span></div>
+    <div class="step active" data-step="0"><div class="hero-flame">✦</div><p class="kicker">WELCOME</p><h1>Your calm, capable desktop assistant.</h1><p>Marjin lives quietly in your tray and is ready when you are.</p></div>
+    <div class="step" data-step="1"><div class="shortcut-key">Ctrl <span>+</span> Space</div><p class="kicker">THE PILL</p><h1>Bring Marjin forward instantly.</h1><p>Press the shortcut from any app, type a request, and press Enter. Escape hides the pill again.</p></div>
+    <div class="step" data-step="2"><div class="settings-glyph">⚙</div><p class="kicker">MAKE IT YOURS</p><h1>Settings are one click away.</h1><p>Use the gear on the pill to customize colors, motion, providers, voice, and privacy.</p></div>
+    <div class="step" data-step="3"><div class="provider-orbit"><span>Gemini</span><span>OpenAI</span><span>Ollama</span></div><p class="kicker">CONNECT A BRAIN</p><h1>Choose cloud or local intelligence.</h1><p>Gemini and OpenAI use your own API keys. Ollama runs models locally. You can finish setup without connecting anything.</p></div>
+    <div class="step" data-step="4"><div class="ready-mark">✓</div><p class="kicker">READY</p><h1>Marjin is ready when you are.</h1><p>Open the pill with Ctrl + Space and explore at your own pace.</p></div>
+    <div class="controls"><button id="skip" class="text-button">Skip</button><div class="control-right"><button id="back" class="secondary">Back</button><button id="next">Next</button></div></div>
+  </main>
+  <script src="onboarding.js"></script>
+</body>
+</html>

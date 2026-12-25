@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+<defs>
+ <linearGradient id="fireGradient" x1="100" y1="6" x2="100" y2="192" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFCB2B"/><stop offset="45%" stop-color="#F78522"/><stop offset="100%" stop-color="#EE2624"/></linearGradient>
+ <linearGradient id="tipGlow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF3A8"/><stop offset="1" stop-color="#FF9A26"/></linearGradient>
+</defs>
+<!-- Fixed body: the silhouette and lower mass never wobble. -->
+<path d="M111 6 C80 18 67 52 72 86 C74 100 77 110 73 116 C69 120 62 114 58 103 C54 91 53 78 55 68 C34 78 25 104 28 130 C32 167 63 192 100 192 C139 192 171 163 172 122 C173 91 165 65 162 47 C146 53 141 72 139 84 C137 92 134 95 130 92 C123 87 118 65 114 40 C112 27 111 15 111 6 Z" fill="url(#fireGradient)"/>
+<!-- Tip-only overlays pivot at their roots. -->
+<g class="tip tip-left" transform-origin="57px 105px"><path d="M55 68 C34 78 25 104 28 130 C35 108 43 91 58 82 Z" fill="url(#tipGlow)" opacity=".72"/></g>
+<g class="tip tip-center" transform-origin="112px 43px"><path d="M111 6 C80 18 67 52 72 86 C82 57 95 31 111 18 Z" fill="url(#tipGlow)" opacity=".72"/></g>
+<g class="tip tip-right" transform-origin="148px 79px"><path d="M162 47 C146 53 141 72 139 84 C146 72 154 62 165 60 Z" fill="url(#tipGlow)" opacity=".72"/></g>
+<style>
+.tip { animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.tip-left { animation-name: left-tip; animation-duration: 1.15s; }
+.tip-center { animation-name: center-tip; animation-duration: .92s; }
+.tip-right { animation-name: right-tip; animation-duration: 1.28s; }
+@keyframes left-tip { 0%,100%{transform:rotate(-1deg) scaleY(1)} 50%{transform:rotate(3deg) scaleY(1.035)} }
+@keyframes center-tip { 0%,100%{transform:rotate(1deg) scaleY(1)} 50%{transform:rotate(-2deg) scaleY(1.045)} }
+@keyframes right-tip { 0%,100%{transform:rotate(1deg) scaleY(1)} 50%{transform:rotate(-3deg) scaleY(1.04)} }
+@media(prefers-reduced-motion:reduce){.tip{animation:none}}
+</style></svg>

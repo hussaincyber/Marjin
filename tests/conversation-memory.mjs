@@ -1,0 +1,24 @@
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { ConversationMemory, MAX_TURNS } = require("../src/agent/conversation-memory");
+
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "marjin-memory-"));
+const file = path.join(dir, "memory.json");
+const memory = new ConversationMemory(file);
+assert.equal(memory.add("failed request", "Provider returned error", { successful: false }), false);
+assert.equal(memory.add("one", "answer one"), true);
+assert.equal(memory.add("two", "answer two"), true);
+assert.equal(memory.add("three", "answer three"), true);
+assert.equal(memory.add("four", "answer four"), true);
+assert.equal(memory.history().length, MAX_TURNS * 2);
+assert.equal(memory.history()[0].content, "two");
+const restored = new ConversationMemory(file);
+assert.equal(restored.history().length, 6);
+restored.clear();
+assert.equal(fs.existsSync(file), false);
+fs.rmSync(dir, { recursive: true, force: true });
+console.log("Conversation memory tests passed");

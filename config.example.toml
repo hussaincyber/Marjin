@@ -1,0 +1,22 @@
+# Marjin runtime configuration
+host = "127.0.0.1"
+port = 8787
+log_level = "info"
+default_provider = "gemini"
+ollama_base_url = "http://127.0.0.1:11434"
+live_mode = false
+max_execution_steps = 20
+screenshot_retention_hours = 6
+
+[browser]
+chrome_executable = ""
+user_data_directory = ""
+debugging_port = 9222
+
+[audio]
+automatic_dictation = true
+tts_engine = "kokoro"
+language = "en-US"
+
+[permissions]
+permitted_directories = []

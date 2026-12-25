@@ -1,0 +1,72 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+Jarvis Key.env
+
+# API keys and credentials
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencies
+node_modules/
+target/
+vendor/
+
+# Build outputs
+dist/
+build/
+out/
+release/
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+.cache/
+*.tmp
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python (if used)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Rust
+**/target/
+
+# Frontend tooling
+.parcel-cache/
+.turbo/
+.next/
+
+# Test and coverage outputs
+coverage/
+test-results/
+
+# Local databases and runtime data
+*.sqlite
+*.sqlite3
+*.db
+
+# Local application settings
+config.local.*

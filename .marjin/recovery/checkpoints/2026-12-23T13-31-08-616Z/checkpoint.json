@@ -1,0 +1,191 @@
+{
+  "id": "2026-12-23T13-31-08-616Z",
+  "createdAt": "2026-12-23T13:31:08.656Z",
+  "reason": "OpenRouter repair, local Kokoro and Linnet engines, project memory and recovery",
+  "status": "complete",
+  "files": [
+    {
+      "path": "main.cjs",
+      "existed": true,
+      "beforeHash": "01b11bba1eb22ee94e2058b991e08e9ddb9fefea027ec52d1e785e96bf975223",
+      "afterHash": "01b11bba1eb22ee94e2058b991e08e9ddb9fefea027ec52d1e785e96bf975223",
+      "afterExisted": true
+    },
+    {
+      "path": "preload.cjs",
+      "existed": true,
+      "beforeHash": "cda2bd8ec273dec546d2743ede2cb56a6845f0d70408629472be776fc8a41c0a",
+      "afterHash": "cda2bd8ec273dec546d2743ede2cb56a6845f0d70408629472be776fc8a41c0a",
+      "afterExisted": true
+    },
+    {
+      "path": "package.json",
+      "existed": true,
+      "beforeHash": "a1d3d8c747bbb7da17f1ff3bcf6d42e64c9d092511eaf0d53a232ed55952fd11",
+      "afterHash": "a1d3d8c747bbb7da17f1ff3bcf6d42e64c9d092511eaf0d53a232ed55952fd11",
+      "afterExisted": true
+    },
+    {
+      "path": "README.md",
+      "existed": true,
+      "beforeHash": "1acb559b483e599ff88248c943b32ee67a7da8642de76b61bfd00b450c6ebd7b",
+      "afterHash": "1acb559b483e599ff88248c943b32ee67a7da8642de76b61bfd00b450c6ebd7b",
+      "afterExisted": true
+    },
+    {
+      "path": "PROJECT-STATUS.md",
+      "existed": true,
+      "beforeHash": "700e84eb8dbc9231decc47c5eacda0bceca2a4df22c5662ff05b122c10be6099",
+      "afterHash": "700e84eb8dbc9231decc47c5eacda0bceca2a4df22c5662ff05b122c10be6099",
+      "afterExisted": true
+    },
+    {
+      "path": "IMPLEMENTATION-REPORT.md",
+      "existed": true,
+      "beforeHash": "516c30299f32267a18050d6d2845bf0088d6552c85459705ba43d2a733ae08d5",
+      "afterHash": "516c30299f32267a18050d6d2845bf0088d6552c85459705ba43d2a733ae08d5",
+      "afterExisted": true
+    },
+    {
+      "path": "docs/voice-runtime.md",
+      "existed": true,
+      "beforeHash": "772afcb971970af852515f2d501c42a1479fd4df8b698864a1187f040de655a6",
+      "afterHash": "772afcb971970af852515f2d501c42a1479fd4df8b698864a1187f040de655a6",
+      "afterExisted": true
+    },
+    {
+      "path": "src/providers/provider-service.js",
+      "existed": true,
+      "beforeHash": "67a6334d15b67c94d78fde1a4856638ae6c37ece4d9afdd7e727944bc3e6166e",
+      "afterHash": "67a6334d15b67c94d78fde1a4856638ae6c37ece4d9afdd7e727944bc3e6166e",
+      "afterExisted": true
+    },
+    {
+      "path": "src/frontend/settings.html",
+      "existed": true,
+      "beforeHash": "75e80f2b771b90e6ebefa13ea7664466f5fca2600ccff3b7270bbc0c4a7c4565",
+      "afterHash": "75e80f2b771b90e6ebefa13ea7664466f5fca2600ccff3b7270bbc0c4a7c4565",
+      "afterExisted": true
+    },
+    {
+      "path": "src/frontend/settings.js",
+      "existed": true,
+      "beforeHash": "764d275c0b171e50f3f51db694004899dc52cfc9f5697be9191420b04cc177d3",
+      "afterHash": "764d275c0b171e50f3f51db694004899dc52cfc9f5697be9191420b04cc177d3",
+      "afterExisted": true
+    },
+    {
+      "path": "src/voice/model-manager.js",
+      "existed": true,
+      "beforeHash": "9b050b12338f9e7ce42b47fda7222aeb4c339baf4893f8c0bcf59bd9f009c1e8",
+      "afterHash": "9b050b12338f9e7ce42b47fda7222aeb4c339baf4893f8c0bcf59bd9f009c1e8",
+      "afterExisted": true
+    },
+    {
+      "path": "src/voice/kokoro-engine.js",
+      "existed": true,
+      "beforeHash": "543df3f0da6f1811231868ca3daec6e1806e19ffbec19b2261b8a8b69d4452f0",
+      "afterHash": "543df3f0da6f1811231868ca3daec6e1806e19ffbec19b2261b8a8b69d4452f0",
+      "afterExisted": true
+    },
+    {
+      "path": "src/voice/linnet-engine.js",
+      "existed": true,
+      "beforeHash": "6b49775b23297bf50d32ff7d10c71022c0ba55de4967f5914e12d6d69dbfc7fe",
+      "afterHash": "6b49775b23297bf50d32ff7d10c71022c0ba55de4967f5914e12d6d69dbfc7fe",
+      "afterExisted": true
+    },
+    {
+      "path": "tests/openrouter-connection.mjs",
+      "existed": true,
+      "beforeHash": "a0b1adb57135efb614dcf276491fd0b7a237cbc88ad49b17a2d84307a3142c6f",
+      "afterHash": "a0b1adb57135efb614dcf276491fd0b7a237cbc88ad49b17a2d84307a3142c6f",
+      "afterExisted": true
+    },
+    {
+      "path": "tests/provider-tool-adapters.mjs",
+      "existed": true,
+      "beforeHash": "a6516cdb220162f657079577c145d93c89597eeaee8787786b29f9a99116a988",
+      "afterHash": "a6516cdb220162f657079577c145d93c89597eeaee8787786b29f9a99116a988",
+      "afterExisted": true
+    },
+    {
+      "path": "tests/voice-engine-fixtures.mjs",
+      "existed": true,
+      "beforeHash": "0b10dd7e217b369c8467466885358cb6ff9b37604194a043860fd6dcc585670d",
+      "afterHash": "0b10dd7e217b369c8467466885358cb6ff9b37604194a043860fd6dcc585670d",
+      "afterExisted": true
+    },
+    {
+      "path": "tests/kokoro-model-installer.mjs",
+      "existed": true,
+      "beforeHash": "ca7767df76128739a528621a17e24545d98d25dcc67b2b935f1fa917f1717659",
+      "afterHash": "ca7767df76128739a528621a17e24545d98d25dcc67b2b935f1fa917f1717659",
+      "afterExisted": true
+    },
+    {
+      "path": "tests/linnet-model-installer.mjs",
+      "existed": true,
+      "beforeHash": "0ee51bc85afe24185f7ccc87deebd705898c8bde215140af3cebf56f776e485e",
+      "afterHash": "0ee51bc85afe24185f7ccc87deebd705898c8bde215140af3cebf56f776e485e",
+      "afterExisted": true
+    },
+    {
+      "path": "tests/linnet-engine.mjs",
+      "existed": true,
+      "beforeHash": "b75d9779684184ac014c0a6ece671f20ce4ee0555d211eed406373ebcea071c3",
+      "afterHash": "b75d9779684184ac014c0a6ece671f20ce4ee0555d211eed406373ebcea071c3",
+      "afterExisted": true
+    },
+    {
+      "path": "tests/fixtures/linnet-sidecar-fixture.cjs",
+      "existed": true,
+      "beforeHash": "fc3c8631e0f7db684c041c4b75b54fed83a87107c960fc3ec74212f3ddb4ff70",
+      "afterHash": "fc3c8631e0f7db684c041c4b75b54fed83a87107c960fc3ec74212f3ddb4ff70",
+      "afterExisted": true
+    },
+    {
+      "path": "tests/checkpoint-recovery.mjs",
+      "existed": true,
+      "beforeHash": "7863defa154f90d5bccf286712927170c56556332b9da468580dc5462425c98a",
+      "afterHash": "7863defa154f90d5bccf286712927170c56556332b9da468580dc5462425c98a",
+      "afterExisted": true
+    },
+    {
+      "path": "scripts/build-linnet.cjs",
+      "existed": true,
+      "beforeHash": "a85700790735d41d2f95a9f8595a34dc16338f7891f8ebdf742592634ef617d0",
+      "afterHash": "a85700790735d41d2f95a9f8595a34dc16338f7891f8ebdf742592634ef617d0",
+      "afterExisted": true
+    },
+    {
+      "path": "scripts/checkpoint.cjs",
+      "existed": true,
+      "beforeHash": "5455475821acf74361d209856a5a7a49d6a5721f7604c4d502de1d38d9146324",
+      "afterHash": "5455475821acf74361d209856a5a7a49d6a5721f7604c4d502de1d38d9146324",
+      "afterExisted": true
+    },
+    {
+      "path": "scripts/create-source-zip.cjs",
+      "existed": true,
+      "beforeHash": "c026898b4a5969955c33777f5ebc966043373e6b4d86a11e4c5727664f9cf815",
+      "afterHash": "c026898b4a5969955c33777f5ebc966043373e6b4d86a11e4c5727664f9cf815",
+      "afterExisted": true
+    },
+    {
+      "path": "native/linnet-sidecar/Cargo.toml",
+      "existed": true,
+      "beforeHash": "3191162bcbcce6912bf79bcc468561d2f35b3a41a9df3a19c2135f9c9c678f67",
+      "afterHash": "3191162bcbcce6912bf79bcc468561d2f35b3a41a9df3a19c2135f9c9c678f67",
+      "afterExisted": true
+    },
+    {
+      "path": "native/linnet-sidecar/src/main.rs",
+      "existed": true,
+      "beforeHash": "d2221e76dfec2e4f2b9be50b27ead4167423c03b45e08785b05c6ac9d623240e",
+      "afterHash": "d2221e76dfec2e4f2b9be50b27ead4167423c03b45e08785b05c6ac9d623240e",
+      "afterExisted": true
+    }
+  ],
+  "completedAt": "2026-12-23T13:31:11.244Z"
+}

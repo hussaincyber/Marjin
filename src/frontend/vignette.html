@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root { --glow: #ff8510; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; pointer-events: none; }
+body::before, body::after { content: ""; position: absolute; bottom: -12vh; width: 42vw; height: 38vh; border-radius: 50%; filter: blur(44px); opacity: 0; pointer-events: none; }
+body::before { left: -18vw; background: radial-gradient(ellipse, color-mix(in srgb, var(--glow) 72%, transparent), transparent 68%); }
+body::after { right: -18vw; background: radial-gradient(ellipse, color-mix(in srgb, var(--glow) 72%, transparent), transparent 68%); }
+body.active::before, body.active::after { animation: corner-glow 680ms ease-out both; }
+@keyframes corner-glow { 0% { opacity: 0; transform: translateY(14px) scale(.92); } 24% { opacity: .85; } 100% { opacity: 0; transform: translateY(-8px) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { body.active::before, body.active::after { animation-duration: 1ms; } }
+</style>
+</head>
+<body></body>
+</html>

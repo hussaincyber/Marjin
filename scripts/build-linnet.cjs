@@ -1,0 +1,11 @@
+const { spawnSync } = require("node:child_process");
+const path = require("node:path");
+const fs = require("node:fs");
+const root = path.resolve(__dirname, "..");
+const manifest = path.join(root, "native", "linnet-sidecar", "Cargo.toml");
+const result = spawnSync("cargo", ["build", "--release", "--manifest-path", manifest], { cwd: root, stdio: "inherit" });
+if (result.error) throw new Error(`Could not start Cargo. Install the Rust stable toolchain and Windows C++ build tools first. ${result.error.message}`);
+if (result.status !== 0) process.exit(result.status || 1);
+const binary = path.join(root, "native", "linnet-sidecar", "target", "release", process.platform === "win32" ? "marjin-linnet-sidecar.exe" : "marjin-linnet-sidecar");
+if (!fs.existsSync(binary)) throw new Error(`Cargo completed but the Linnet sidecar was not found at ${binary}`);
+console.log(`Built ${binary}`);

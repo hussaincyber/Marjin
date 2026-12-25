@@ -1,0 +1,52 @@
+name: Windows release
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows-x64:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run integration tests
+        run: npm run test:integrations
+
+      - name: Build Linnet Rust sidecar and Windows installer
+        run: npm run dist
+
+      - name: Build source archive
+        run: npm run release:source
+
+      - name: Assemble release bundle
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force release-bundle | Out-Null
+          Copy-Item dist/Marjin-Setup-1.0.0.exe release-bundle/
+          Copy-Item release/Marjin-source-1.0.0.zip release-bundle/
+          Compress-Archive -Path release-bundle/* -DestinationPath release/Marjin-Windows-Release.zip -Force
+
+      - name: Upload Windows installer and source bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: Marjin-Windows-Release
+          path: release/Marjin-Windows-Release.zip
+          if-no-files-found: error
